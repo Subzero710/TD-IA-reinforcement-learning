@@ -60,13 +60,13 @@ if __name__ == "__main__":
 
     Q = np.zeros([env.observation_space.n, env.action_space.n])
 
-    alpha = 0.3  # choose your own
+    alpha = 0.3
 
-    gamma = 0.99  # choose your own
+    gamma = 0.95
 
-    epsilon = 0.1  # choose your own
+    epsilon = 0.1 #exploration factor set to 10% here
 
-    n_epochs = 5000  # choose your own
+    n_epochs = 5000
     max_itr_per_epoch = 200
     rewards = []
 
@@ -108,7 +108,7 @@ if __name__ == "__main__":
     n_test_episodes = 10
     epsilon_eval = 0.0
     
-    for i in range(n_test_episodes):
+    for i in range(n_test_episodes):  #test without exploration factor once trained
         S, _ = env.reset()
         total_r = 0
         done = False
