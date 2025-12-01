@@ -1,7 +1,7 @@
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
-
+import time
 
 def update_q_table(Q, s, a, r, sprime, alpha, gamma):
     """
@@ -53,10 +53,8 @@ def epsilon_greedy(Q, s, epsilone):
 
 
 if __name__ == "__main__":
-    #env = gym.make("Taxi-v3", render_mode="human") #funny taxi UI
     env = gym.make("Taxi-v3")
     env.reset()
-    #env.render()
 
     Q = np.zeros([env.observation_space.n, env.action_space.n])
 
@@ -108,16 +106,31 @@ if __name__ == "__main__":
     n_test_episodes = 10
     epsilon_eval = 0.0
     
-    for i in range(n_test_episodes):  #test without exploration factor once trained
+    print("Training finished.\n")
+
+    # -------- Training result visualisation with GUI --------
+
+    # close training env and create the GUI env
+    env.close()
+    env = gym.make("Taxi-v3", render_mode="human")
+
+    for i in range(n_test_episodes):
         S, _ = env.reset()
         total_r = 0
         done = False
-        while not done:
+        truncated = False
+
+        while not (done or truncated):
+            env.render()
             A = epsilon_greedy(Q, S, epsilon_eval)
             Sprime, R, done, truncated, info = env.step(A)
             total_r += R
             S = Sprime
+            time.sleep(0.2)
+
         print("Test episode", i, "reward =", total_r)
+
+    env.close()
 
 
     env.close()
